@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="dashboard.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <main>
+        <nav>
+            <div id="top-nav">
+                <div id="logo">
+                    <div>
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <div>
+                        <h2>FinTrack Pro</h2>
+                        <p> Enterprise Finance</p>
+                    </div>
+
+                </div>
+                <div id="dashboard">
+                    <i class="fa-solid fa-table-cells-large"></i>
+                    <button id="nav-btn"> Dashboard</button>
+                </div>
+               
+            </div>
+            <div>
+                <button id="add-transction">Add Transaction</button>
+            </div>
+        </nav>
+        <div id="main-content">
+
+            <div id="top">
+                <div id="top-left">
+                    <h3> Welcome Back,</h3>
+                    <div id="hii">
+                        <h2 id="welcomeName"></h2>
+                        <i>👋</i>
+                    </div>
+                    <h3> Here's your financial overview</h3>
+                </div>
+                <div id="top-right">
+
+                    <button id="themeBtn">
+                        🌙 Dark Mode
+                    </button>
+                
+                    <h3 id="userName"></h3>
+                    <button id="logoutBtn">Logout</button>
+                </div>
+            </div>
+            <div id="financial-overview">
+                <h1>Financial overview</h1>
+                <h3>Real-time Trackking Application </h3>
+            </div>
+            <div id="cards">
+                <div id="current-balance">
+                    <i class="fa-solid fa-building-columns"></i>
+                    <h3>Current Balance</h3>
+                    <h2 id="balance">₹0</h2>
+                </div>
+
+                <div id="total-income">
+                    <i class="fa-solid fa-arrow-trend-up"></i>
+                    <h3>Total Income</h3>
+                    <h2 id="income-total">₹0</h2>
+                </div>
+
+                <div id="total-expense">
+                    <i class="fa-solid fa-arrow-trend-down"></i>
+                    <h3>Total Expense</h3>
+                    <h2 id="expense-total">₹0</h2>
+                </div>
+
+                <div id="total-transaction">
+                    <i class="fa-solid fa-wallet"></i>
+                    <h3>Total Transactions</h3>
+                    <h2 id="transaction-total">0</h2>
+                </div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>Cash Flow Analysis</h3>
+                    <button>This Month</button>
+                </div>
+                <div id="canva-chart"><canvas id="cashFlowChart"></canvas></div>
+
+
+            </div>
+            <div id="recent-transcations">
+                <h2>Recent Transcations</h2>
+                <div id="recent-btn-div">
+                    <div id="btn-recent">
+                        <button> All</button>
+                        <button>Income</button>
+                        <button> Expense</button>
+                    </div>
+                    <div class="search-box">
+                        <input type="text" id="search" placeholder="Search transactions...">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                    </div>
+
+                </div>
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Category</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="transaction-body">
+
+                        <!-- <tr>
+                           <td>24 May 2025</td>
+                            <td>Salary</td>
+                            <td><span class="category salary">Salary</span></td>
+                            <td class="income">Income</td>
+                            <td class="income">+₹20,000</td>
+                            <td><i class="fa-solid fa-trash delete"></i></td>
+                        </tr>
+
+                        <tr>
+                           <td>23 May 2025</td>
+                            <td>Groceries</td>
+                            <td><span class="category food">Food</span></td>
+                            <td class="expense">Expense</td>
+                            <td class="expense">-₹1,200</td>
+                            <td><i class="fa-solid fa-trash delete"></i></td>
+                        </tr>-->
+
+                    </tbody>
+
+
+                </table>
+
+            </div>
+
+        </div>
+        <div id="overlay">
+
+            <div id="form-div">
+                <div id="form-header">
+                    <h2>Add Transaction</h2>
+                    <button type="button" id="close-btn">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <form>
+                    <h2>Type</h2>
+                    <select id="type" required>
+                        <option value="expense"> Expense</option>
+                        <option value="income"> income</option>
+                    </select>
+                    <h2>Description</h2>
+                    <input id="description" required type="text" placeholder="e.g. Amazon ,Salary Coffee">
+                    <div id="amt-date">
+                        <div>
+                            <h2>Amount</h2>
+                            <input required id="amount" type="number">
+                        </div>
+                        <div>
+                            <h2>Date</h2>
+                            <input required id="date" type="date">
+                        </div>
+                    </div>
+                    <h2>Category</h2>
+                    <select id="category" required>
+                        <option value="" selected disabled>Select a category</option>
+                        <option value="food and dining">Food & Dining</option>
+                        <option value="shopping"> Shopping</option>
+                        <option value="Recharg and Bill">Recharge and bill</option>
+                        <option value="" petrol & auto>Pertrol & Auto</option>
+                        <option value="utilities">Utilities</option>
+                        <option value=" salary">Salary</option>
+                        <option value="entertainment">Entertainment</option>
+                        <option value="other">Other</option>
+                    </select><br>
+                    <input type="submit" id="submit-btn" value="Add Transaction">
+                </form>
+            </div>
+        </div>
+
+
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="dashboard.js"></script>
+
+</body>
+
+</html>
